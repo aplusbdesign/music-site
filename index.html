@@ -35,20 +35,50 @@ section{padding:84px 0}
 .sec-head h2{font-size:clamp(28px,4vw,40px);margin-top:10px}
 .sec-head p{color:var(--muted);margin-top:8px;max-width:640px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:visible;position:relative;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:17px 17px 0 0}
 .card .body{padding:22px;display:flex;flex-direction:column;gap:6px;flex:1}
 .tag{font-size:11px;letter-spacing:.22em;color:var(--blue);text-transform:uppercase;font-weight:700}
 .card h3{font-size:20px;line-height:1.35}
 .artist{color:var(--muted);font-size:14px}
 .tracks{font-size:14px;color:#444;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
 .tracks li{list-style:none;padding:3px 0}
-.links{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.links a{font-size:13px;font-weight:600;border:1px solid var(--ink);border-radius:999px;padding:8px 16px;transition:.2s}
-.links a:hover{background:var(--ink);color:var(--paper)}
-.links a.primary{background:var(--red);border-color:var(--red);color:#fff}
-.links a.primary:hover{filter:brightness(1.08)}
-.soon{font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:8px 16px}
+.card{position:relative}
+.card.menu-open{z-index:30}
+.links{margin-top:auto;padding-top:18px;display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative}
+.platforms{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;padding:0;text-decoration:none;transition:transform .15s ease,border-color .2s ease,box-shadow .2s ease,background .2s ease}
+.pbtn svg{width:17px;height:17px;display:block}
+.pbtn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(17,17,17,.09)}
+.pbtn:focus-visible,.like:focus-visible,.menu a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pbtn.yt,.pbtn.ytm{color:#FF0000}
+.pbtn.yt:hover,.pbtn.ytm:hover{border-color:#FF0000;background:#FFF2F2}
+.pbtn.sp{color:#1DB954}
+.pbtn.sp:hover{border-color:#1DB954;background:#F0FAF3}
+.pbtn.am{color:#FA2D48}
+.pbtn.am:hover{border-color:#FA2D48;background:#FFF1F3}
+.pbtn.more{color:var(--muted)}
+.pbtn.more:hover{border-color:var(--ink);color:var(--ink);background:#F7F9FB}
+.pbtn.more[aria-expanded="true"]{border-color:var(--ink);color:var(--ink);background:#F7F9FB}
+.pbtn[aria-disabled="true"]{color:#B9C0C8;border-style:dashed;background:#FAFBFC;cursor:not-allowed;pointer-events:none}
+.more-wrap{position:relative;display:inline-flex}
+.menu{position:absolute;top:calc(100% + 8px);right:0;min-width:222px;max-width:270px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(17,17,17,.16);padding:6px;z-index:40;display:flex;flex-direction:column}
+.menu[hidden]{display:none}
+.menu a{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;font-weight:600;line-height:1.35;color:var(--ink);padding:9px 10px;border-radius:8px;white-space:nowrap}
+.menu a:hover{background:#F1F5FA;color:var(--blue)}
+.menu .sep{height:1px;background:var(--line);margin:5px 4px}
+.menu a.all{color:var(--red)}
+.menu a.all:hover{background:#FFF1F2;color:var(--red)}
+.menu .ext{font-size:11px;font-weight:500;color:var(--muted)}
+.like{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid rgba(17,17,17,.08);background:rgba(255,255,255,.92);backdrop-filter:blur(6px);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;color:#3A4148;box-shadow:0 2px 8px rgba(17,17,17,.14);transition:transform .15s ease,color .2s ease,background .2s ease;padding:0;z-index:2}
+.like svg{width:19px;height:19px;display:block;overflow:visible}
+.like svg path{fill:transparent;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;transition:fill .2s ease,stroke .2s ease}
+.like:hover{color:var(--red);background:#fff}
+.like[aria-pressed="true"]{color:var(--red)}
+.like[aria-pressed="true"] svg path{fill:currentColor;stroke:currentColor}
+@keyframes heartPop{0%{transform:scale(1)}30%{transform:scale(1.38)}55%{transform:scale(.9)}75%{transform:scale(1.12)}100%{transform:scale(1)}}
+.like.pop svg{animation:heartPop .42s cubic-bezier(.3,.7,.4,1)}
+@media (prefers-reduced-motion:reduce){.like.pop svg{animation:none}.pbtn,.like{transition:none}}
 .about{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .about .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
 .about img{width:100%;display:block}
@@ -99,7 +129,7 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
   <div class="sec-head">
     <div class="eyebrow">Releases</div>
     <h2>발매곡<span class="en-sub">Releases</span></h2>
-    <p>각 앨범의 스트리밍 링크입니다. 모든 플랫폼에서 들으시려면 “모든 플랫폼에서 듣기”를 눌러주세요.<span class="en-sub">Streaming links for each release. Tap “Listen on all platforms” to hear it wherever you listen.</span></p>
+    <p>각 앨범의 스트리밍 링크입니다. 플랫폼 아이콘을 누르거나 ⋯ 메뉴에서 “모든 플랫폼에서 듣기”를 선택하세요.<span class="en-sub">Streaming links for each release. Tap a platform icon, or open the ⋯ menu for “Listen on all platforms.”</span></p>
   </div>
   <div class="grid">
 
@@ -112,9 +142,22 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <p class="desc">2026 Christmas Special — 벽난로 곁, 창밖엔 눈이 내리고 우리 둘만 남은 크리스마스 이브의 노래입니다.<span class="en-sub">A warm Christmas Eve by the fireplace — snowfall outside, just you and me.</span></p>
         <ul class="tracks"><li>Christmas, Just You &amp; Me</li></ul>
         <div class="links">
-          <a class="primary" href="https://distrokid.com/hyperfollow/bruceslee/christmas-you-and-me" target="_blank" rel="noopener">모든 플랫폼에서 듣기 · All platforms</a>
-          <a href="https://youtu.be/IIovHYh-X9k" target="_blank" rel="noopener">YouTube</a>
-        </div>
+<div class="platforms" role="group" aria-label="Christmas, Just You &amp; Me 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/IIovHYh-X9k" target="_blank" rel="noopener noreferrer" aria-label="Christmas, Just You &amp; Me — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=IIovHYh-X9k" target="_blank" rel="noopener noreferrer" aria-label="Christmas, Just You &amp; Me — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/5B47YFmi4rWRqt4A2S7RH7" target="_blank" rel="noopener noreferrer" aria-label="Christmas, Just You &amp; Me — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/christmas-you-and-me-single/6851665407" target="_blank" rel="noopener noreferrer" aria-label="Christmas, Just You &amp; Me — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-christmas" aria-label="Christmas, Just You &amp; Me — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-christmas" hidden>
+<a href="https://www.deezer.com/album/1177065491" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/christmas-you-and-me-single/6851665407?app=itunes" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/bruceslee/christmas-you-and-me" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="christmas" data-title="Christmas, Just You &amp; Me" aria-label="Christmas, Just You &amp; Me 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -127,10 +170,22 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <p class="desc">늦은 밤 드라이브, 우리를 위한 노래입니다.<span class="en-sub">A late-night drive for us.</span></p>
         <ul class="tracks"><li>Midnight Blue · 미드나잇 블루</li></ul>
         <div class="links">
-          <a href="https://distrokid.com/hyperfollow/bruceslee/midnight-blue-remastered" target="_blank" rel="noopener">모든 플랫폼에서 듣기</a>
-          <a href="https://open.spotify.com/album/7JcHxGfNp3Su34xVK9qJr7" target="_blank" rel="noopener">Spotify</a>
-          <a href="https://youtu.be/JPccx4Iwpsk" target="_blank" rel="noopener">YouTube</a>
-        </div>
+<div class="platforms" role="group" aria-label="Midnight Blue · 미드나잇 블루 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/JPccx4Iwpsk" target="_blank" rel="noopener noreferrer" aria-label="Midnight Blue · 미드나잇 블루 — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=JPccx4Iwpsk" target="_blank" rel="noopener noreferrer" aria-label="Midnight Blue · 미드나잇 블루 — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/7JcHxGfNp3Su34xVK9qJr7" target="_blank" rel="noopener noreferrer" aria-label="Midnight Blue · 미드나잇 블루 — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/midnight-blue-remastered-single/6848532057" target="_blank" rel="noopener noreferrer" aria-label="Midnight Blue · 미드나잇 블루 — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-midnight-blue" aria-label="Midnight Blue · 미드나잇 블루 — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-midnight-blue" hidden>
+<a href="https://www.deezer.com/album/1171896802" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/midnight-blue-remastered-single/6848532057?uo=4&amp;app=itunes&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/bruceslee/midnight-blue-remastered" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="midnight-blue" data-title="Midnight Blue · 미드나잇 블루" aria-label="Midnight Blue · 미드나잇 블루 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -143,9 +198,22 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <p class="desc">일요일의 느린 아침, 다시 충전되는 마음에 대한 노래입니다.<span class="en-sub">A slow Sunday morning, and a heart quietly recharging.</span></p>
         <ul class="tracks"><li>Sunday Recharge</li></ul>
         <div class="links">
-          <a class="primary" href="https://distrokid.com/hyperfollow/bruceslee/sunday-recharge" target="_blank" rel="noopener">모든 플랫폼에서 듣기 · All platforms</a>
-          <a href="https://youtu.be/FueZSybzUPA" target="_blank" rel="noopener">YouTube</a>
-        </div>
+<div class="platforms" role="group" aria-label="Sunday Recharge 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/FueZSybzUPA" target="_blank" rel="noopener noreferrer" aria-label="Sunday Recharge — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=FueZSybzUPA" target="_blank" rel="noopener noreferrer" aria-label="Sunday Recharge — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/34LDd2zTNE48ARAJ8Frt1Q" target="_blank" rel="noopener noreferrer" aria-label="Sunday Recharge — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/sunday-recharge-single/6848149758" target="_blank" rel="noopener noreferrer" aria-label="Sunday Recharge — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-sunday-recharge" aria-label="Sunday Recharge — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-sunday-recharge" hidden>
+<a href="https://www.deezer.com/album/1171299352" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/sunday-recharge-single/6848149758?uo=4&amp;app=itunes&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/bruceslee/sunday-recharge" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="sunday-recharge" data-title="Sunday Recharge" aria-label="Sunday Recharge 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -158,11 +226,24 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <p class="desc">설명서 없이 살아가는 하루를 위한 노래. 힘들고 지친 개인에게, 자신의 길을 가도 괜찮다고 편안하게 건네는 위로입니다.<span class="en-sub">A song for days lived without a manual — a gentle word to tired souls: it is okay to walk your own path.</span></p>
         <ul class="tracks"><li>1. Me, Instructions</li><li>2. 나, 사용설명서</li></ul>
         <div class="links">
-          <a class="primary" href="https://distrokid.com/hyperfollow/bruceslee/me-instructions" target="_blank" rel="noopener">모든 플랫폼에서 듣기 · All platforms</a>
-          <a href="https://open.spotify.com/album/1OUowlBNJmTCctKQFW5dHx" target="_blank" rel="noopener">Spotify</a>
-          <a href="https://youtu.be/Yn1ONfiAbYU" target="_blank" rel="noopener">YouTube · Me, Instructions</a>
-          <a href="https://youtu.be/NtFA89prJkU" target="_blank" rel="noopener">YouTube · 나, 사용설명서</a>
-        </div>
+<div class="platforms" role="group" aria-label="Me, Instructions 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/Yn1ONfiAbYU" target="_blank" rel="noopener noreferrer" aria-label="Me, Instructions — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=Yn1ONfiAbYU" target="_blank" rel="noopener noreferrer" aria-label="Me, Instructions — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/1OUowlBNJmTCctKQFW5dHx" target="_blank" rel="noopener noreferrer" aria-label="Me, Instructions — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/me-instructions-single/6844812791" target="_blank" rel="noopener noreferrer" aria-label="Me, Instructions — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-me-instructions" aria-label="Me, Instructions — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-me-instructions" hidden>
+<a href="https://youtu.be/NtFA89prJkU" target="_blank" rel="noopener noreferrer">YouTube · 나, 사용설명서<span class="ext">↗</span></a>
+<a href="https://music.youtube.com/watch?v=NtFA89prJkU" target="_blank" rel="noopener noreferrer">YouTube Music · 나, 사용설명서<span class="ext">↗</span></a>
+<a href="https://www.deezer.com/album/1165489242" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/me-instructions-single/6844812791?uo=4&amp;app=itunes&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/bruceslee/me-instructions" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="me-instructions" data-title="Me, Instructions" aria-label="Me, Instructions 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -175,9 +256,22 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <p class="desc">서로 다른 세상에서 만나, 함께 더 나아지는 우리에 대한 노래입니다.<span class="en-sub">From different worlds, we meet — and become better, together.</span></p>
         <ul class="tracks"><li>더 나은 우리 · Better Together · 共に、もっと輝く · 携手，共创美好</li></ul>
         <div class="links">
-          <a class="primary" href="https://open.spotify.com/album/3TKXyDd3OpDrnYicum8N7Q" target="_blank" rel="noopener">Spotify에서 듣기 · Listen on Spotify</a>
-          <a href="https://youtu.be/sLeopfQnvpo" target="_blank" rel="noopener">YouTube</a>
-        </div>
+<div class="platforms" role="group" aria-label="더 나은 우리 · Better Together 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/sLeopfQnvpo" target="_blank" rel="noopener noreferrer" aria-label="더 나은 우리 · Better Together — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=sLeopfQnvpo" target="_blank" rel="noopener noreferrer" aria-label="더 나은 우리 · Better Together — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/3TKXyDd3OpDrnYicum8N7Q" target="_blank" rel="noopener noreferrer" aria-label="더 나은 우리 · Better Together — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/%EB%8D%94-%EB%82%98%EC%9D%80-%EC%9A%B0%EB%A6%AC-better-together-%E5%85%B1%E3%81%AB-%E3%82%82%E3%81%A3%E3%81%A8%E8%BC%9D%E3%81%8F-%E6%90%BA%E6%89%8B-%E5%85%B1%E5%88%9B%E7%BE%8E%E5%A5%BD-single/6845399134" target="_blank" rel="noopener noreferrer" aria-label="더 나은 우리 · Better Together — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-better-together" aria-label="더 나은 우리 · Better Together — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-better-together" hidden>
+<a href="https://www.deezer.com/album/1166592202" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/%EB%8D%94-%EB%82%98%EC%9D%80-%EC%9A%B0%EB%A6%AC-better-together-%E5%85%B1%E3%81%AB-%E3%82%82%E3%81%A3%E3%81%A8%E8%BC%9D%E3%81%8F-%E6%90%BA%E6%89%8B-%E5%85%B1%E5%88%9B%E7%BE%8E%E5%A5%BD-single/6845399134?uo=4&amp;app=itunes&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/bruceslee/----better-together----" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="better-together" data-title="더 나은 우리 · Better Together" aria-label="더 나은 우리 · Better Together 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -190,10 +284,22 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <p class="desc">일과 삶 사이, 그 경계에서 흔들리는 마음을 담은 앨범입니다.<span class="en-sub">An album about the heart swaying between work and life.</span></p>
         <ul class="tracks"><li>1. Work and Life</li><li>2. Work and Life (K-pop Ver.)</li></ul>
         <div class="links">
-          <a class="primary" href="https://distrokid.com/hyperfollow/wbyaplusbmusicrecords/work-and-life" target="_blank" rel="noopener">모든 플랫폼에서 듣기 · All platforms</a>
-          <a href="https://open.spotify.com/album/3TdUIAUSwnZ92NhFVeEln1" target="_blank" rel="noopener">Spotify</a>
-          <a href="https://youtu.be/WEyT4sdr_k4" target="_blank" rel="noopener">YouTube</a>
-        </div>
+<div class="platforms" role="group" aria-label="Work and Life 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/WEyT4sdr_k4" target="_blank" rel="noopener noreferrer" aria-label="Work and Life — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=WEyT4sdr_k4" target="_blank" rel="noopener noreferrer" aria-label="Work and Life — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/3TdUIAUSwnZ92NhFVeEln1" target="_blank" rel="noopener noreferrer" aria-label="Work and Life — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/work-and-life-single/6845450462" target="_blank" rel="noopener noreferrer" aria-label="Work and Life — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-work-and-life" aria-label="Work and Life — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-work-and-life" hidden>
+<a href="https://www.deezer.com/album/1166661062" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/work-and-life-single/6845450462?uo=4&amp;app=itunes&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/wbyaplusbmusicrecords/work-and-life" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="work-and-life" data-title="Work and Life" aria-label="Work and Life 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -205,7 +311,23 @@ footer .en-sub{color:#A9C2DC;font-size:.92em}
         <div class="artist">Bruces Lee</div>
         <p class="desc">바늘 위의 겨울, 레코드판처럼 천천히 돌아가는 계절의 노래입니다.<span class="en-sub">Winter on a needle — a season turning slowly, like a record on vinyl.</span></p>
         <ul class="tracks"><li>바늘 위의 겨울 · Winter on Vinyl</li></ul>
-        <div class="links"><a class="primary" href="https://youtu.be/1uxEt-iLCR4" target="_blank" rel="noopener">YouTube에서 듣기 · Listen on YouTube</a></div>
+        <div class="links">
+<div class="platforms" role="group" aria-label="Winter on Vinyl 듣기 링크">
+<a class="pbtn yt" href="https://youtu.be/1uxEt-iLCR4" target="_blank" rel="noopener noreferrer" aria-label="Winter on Vinyl — YouTube에서 듣기" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+<a class="pbtn ytm" href="https://music.youtube.com/watch?v=1uxEt-iLCR4" target="_blank" rel="noopener noreferrer" aria-label="Winter on Vinyl — YouTube Music에서 듣기" title="YouTube Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 1.5a10.5 10.5 0 1 0 0 21 10.5 10.5 0 0 0 0-21zm0 2.1a8.4 8.4 0 1 1 0 16.8 8.4 8.4 0 0 1 0-16.8zM9.7 8.1v7.8l6.3-3.9-6.3-3.9z"/></svg></a>
+<a class="pbtn sp" href="https://open.spotify.com/album/2hWcJEbSARJKnYOEIiXRhB" target="_blank" rel="noopener noreferrer" aria-label="Winter on Vinyl — Spotify에서 듣기" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a>
+<a class="pbtn am" href="https://music.apple.com/us/album/winter-on-vinyl-single/6847610481" target="_blank" rel="noopener noreferrer" aria-label="Winter on Vinyl — Apple Music에서 듣기" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></a>
+<span class="more-wrap">
+<button class="pbtn more" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="menu-winter-on-vinyl" aria-label="Winter on Vinyl — 더 많은 플랫폼 보기" title="더 많은 플랫폼"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg></button>
+<span class="menu" id="menu-winter-on-vinyl" hidden>
+<a href="https://www.deezer.com/album/1170431572" target="_blank" rel="noopener noreferrer">Deezer<span class="ext">↗</span></a>
+<a href="https://music.apple.com/us/album/winter-on-vinyl-single/6847610481?uo=4&amp;app=itunes&amp;at=1001lry3&amp;ct=dashboard" target="_blank" rel="noopener noreferrer">iTunes Store<span class="ext">↗</span></a>
+<span class="sep" role="separator"></span>
+<a class="all" href="https://distrokid.com/hyperfollow/bruceslee/winter-on-vinyl" target="_blank" rel="noopener noreferrer">모든 플랫폼에서 듣기 · All platforms<span class="ext">↗</span></a>
+</span>
+</span>
+<button class="like" type="button" aria-pressed="false" data-id="winter-on-vinyl" data-title="Winter on Vinyl" aria-label="Winter on Vinyl 좋아요" title="좋아요"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></button>
+</div>
       </div>
     </article>
 
@@ -269,6 +391,62 @@ document.getElementById('collab-form').addEventListener('submit',function(e){
   var body='이름/소속 (Name/Company): '+name+'\n협업 유형 (Type): '+type+'\n\n'+msg;
   location.href='mailto:cdo@aplusb.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 });
+</script>
+
+<script>
+(function(){
+  var STORE='aplusb-music-likes-v1';
+  function load(){try{var v=JSON.parse(localStorage.getItem(STORE)||'[]');return Array.isArray(v)?v:[]}catch(e){return []}}
+  function save(list){try{localStorage.setItem(STORE,JSON.stringify(list))}catch(e){}}
+  var likes=load();
+  Array.prototype.forEach.call(document.querySelectorAll('.like'),function(btn){
+    var id=btn.getAttribute('data-id');
+    var name=btn.getAttribute('data-title')||'';
+    function paint(on){
+      btn.setAttribute('aria-pressed',on?'true':'false');
+      btn.setAttribute('aria-label',name+(on?' 좋아요 취소':' 좋아요'));
+    }
+    paint(likes.indexOf(id)>-1);
+    btn.addEventListener('click',function(){
+      var i=likes.indexOf(id),now;
+      if(i>-1){likes.splice(i,1);now=false}else{likes.push(id);now=true}
+      save(likes);paint(now);
+      btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+    });
+    btn.addEventListener('animationend',function(){btn.classList.remove('pop')});
+  });
+
+  var buttons=document.querySelectorAll('.pbtn.more');
+  function closeOne(b){var m=document.getElementById(b.getAttribute('aria-controls'));if(!m)return;m.hidden=true;b.setAttribute('aria-expanded','false');var c=b.closest('.card');if(c)c.classList.remove('menu-open')}
+  function closeAll(except){Array.prototype.forEach.call(buttons,function(b){if(b!==except)closeOne(b)})}
+  Array.prototype.forEach.call(buttons,function(b){
+    var m=document.getElementById(b.getAttribute('aria-controls'));
+    if(!m)return;
+    b.addEventListener('click',function(e){
+      e.stopPropagation();
+      var open=b.getAttribute('aria-expanded')==='true';
+      closeAll(b);
+      if(open){closeOne(b);return}
+      m.hidden=false;b.setAttribute('aria-expanded','true');
+      var c=b.closest('.card');if(c)c.classList.add('menu-open');
+      var first=m.querySelector('a');if(first)first.focus({preventScroll:true});
+    });
+    m.addEventListener('keydown',function(e){
+      if(e.key==='Escape'){e.stopPropagation();closeOne(b);b.focus();return}
+      if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+      var items=Array.prototype.slice.call(m.querySelectorAll('a'));
+      var idx=items.indexOf(document.activeElement);
+      e.preventDefault();
+      if(e.key==='ArrowDown')items[(idx+1)%items.length].focus();
+      else items[(idx-1+items.length)%items.length].focus();
+    });
+  });
+  document.addEventListener('click',function(e){
+    if(e.target.closest&&e.target.closest('.more-wrap'))return;
+    closeAll(null);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll(null)});
+})();
 </script>
 </body>
 </html>
