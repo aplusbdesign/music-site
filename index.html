@@ -210,11 +210,12 @@ footer .wrap{flex-direction:column;gap:22px}
 .social-link .social-handle{font-weight:700}
 .social-link:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.6);color:#fff;transform:translateY(-1px)}
 .social-link:focus-visible{outline:2px solid #fff;outline-offset:2px}
+@media(max-width:1100px){.wrap.nav{padding-left:24px;padding-right:24px}}
+@media(max-width:900px){.nav nav{gap:18px;font-size:13px}.nav .en-sub{display:none}}
 @media(max-width:860px){.q-layout{grid-template-columns:1fr}.panel{padding:20px}}
 @media(max-width:760px){
   .nav{flex-wrap:wrap;row-gap:8px}
-  .nav nav{width:100%;justify-content:space-between;gap:8px;font-size:13px;flex-wrap:wrap}
-  .nav .en-sub{display:none}
+  .nav nav{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
   section{padding:60px 0;scroll-margin-top:110px}
   .news-row summary{grid-template-columns:1fr auto 24px;gap:6px 10px;padding:15px 2px}
   .news-date{grid-column:1;grid-row:1}
